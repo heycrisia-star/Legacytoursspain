@@ -328,11 +328,6 @@ const Reviews: React.FC = () => {
             <span>{isEs ? 'Ver perfil público en Google Maps' : 'View public Google Maps profile'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-          <p className="text-[11px] font-sans text-neutral-500 max-w-md">
-            {isEs
-              ? 'No mostramos puntuaciones globales agregadas hasta confirmar fuente, recuento y fecha exactos.'
-              : 'We do not display aggregate rating totals until the exact source, count and date are verified.'}
-          </p>
         </div>
       </div>
     </section>
