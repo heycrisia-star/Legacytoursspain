@@ -46,8 +46,8 @@ const Reviews: React.FC = () => {
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 font-sans leading-relaxed">
             {isEs
-              ? 'Opiniones reales publicadas en GetYourGuide y Google Maps. Identificamos cada plataforma, fecha y traducción fiel; solo mostramos estrellas cuando constan verificadas.'
-              : 'Real comments published on GetYourGuide and Google Maps. Each card identifies the platform, date and faithful translations; stars are shown only when verified.'}
+              ? 'Historias reales de quienes ya han descubierto Barcelona con nuestro equipo.'
+              : 'Real stories from guests who explored Barcelona with our team.'}
           </p>
         </div>
 
@@ -115,11 +115,6 @@ const Reviews: React.FC = () => {
                   )}
                 </div>
 
-                {(featured.noteEs || featured.noteEn) && (
-                  <p className="text-[11px] font-sans text-neutral-500 leading-relaxed">
-                    {isEs ? featured.noteEs : featured.noteEn}
-                  </p>
-                )}
               </div>
 
               <div className="lg:col-span-4">
@@ -174,13 +169,7 @@ const Reviews: React.FC = () => {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      {review.rating ? (
-                        <VerifiedStars count={review.rating} />
-                      ) : (
-                        <span className="text-[11px] font-sans text-neutral-500">
-                          {isEs ? 'Puntuación no confirmada' : 'Rating unconfirmed'}
-                        </span>
-                      )}
+                      {review.rating ? <VerifiedStars count={review.rating} /> : <span />}
                       <span className={`text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${platform.badge}`}>
                         {platform.label}
                       </span>
@@ -189,17 +178,6 @@ const Reviews: React.FC = () => {
                     <p className="text-sm font-sans text-neutral-700 leading-relaxed">
                       {isEs ? review.textEs : review.textEn}
                     </p>
-
-                    {(review.noteEs || review.noteEn) && (
-                      <p className="text-[11px] font-sans text-neutral-500">
-                        {isEs ? review.noteEs : review.noteEn}
-                      </p>
-                    )}
-                    {((isEs && review.isTranslationEs) || (!isEs && review.isTranslationEn)) && (
-                      <p className="text-[11px] font-sans text-neutral-500 italic">
-                        {isEs ? 'Traducción fiel del texto original.' : 'Faithful translation of the original review.'}
-                      </p>
-                    )}
                   </div>
 
                   <div className="pt-4 border-t border-neutral-100 flex items-center justify-between gap-2">
@@ -261,13 +239,7 @@ const Reviews: React.FC = () => {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        {review.rating ? (
-                          <VerifiedStars count={review.rating} />
-                        ) : (
-                          <span className="text-[11px] font-sans text-neutral-500">
-                            {isEs ? 'Puntuación no confirmada' : 'Rating unconfirmed'}
-                          </span>
-                        )}
+                        {review.rating ? <VerifiedStars count={review.rating} /> : <span />}
                         <span className={`text-[10px] font-display font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${platform.badge}`}>
                           {platform.label}
                         </span>
@@ -280,17 +252,6 @@ const Reviews: React.FC = () => {
                       <p className="text-sm font-sans text-neutral-700 leading-relaxed">
                         {isEs ? review.textEs : review.textEn}
                       </p>
-
-                      {((isEs && review.isTranslationEs) || (!isEs && review.isTranslationEn)) && (
-                        <p className="text-[11px] font-sans text-neutral-500 italic">
-                          {isEs ? 'Traducción fiel.' : 'Faithful translation.'}
-                        </p>
-                      )}
-                      {(review.noteEs || review.noteEn) && (
-                        <p className="text-[11px] font-sans text-neutral-500">
-                          {isEs ? review.noteEs : review.noteEn}
-                        </p>
-                      )}
                     </div>
 
                     <div className="pt-3 border-t border-neutral-200/70 flex items-center justify-between gap-2">

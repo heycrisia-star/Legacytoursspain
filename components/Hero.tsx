@@ -39,7 +39,7 @@ const Hero: React.FC<HeroProps> = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
           {/* Real vehicle + La Pedrera photograph — exact 3:4 aspect ratio so car is NEVER cropped */}
-          <div className="lg:col-span-5 lg:order-2 min-w-0">
+          <div className="order-2 lg:order-2 lg:col-span-5 min-w-0">
             <div className="relative max-w-[340px] sm:max-w-[390px] lg:max-w-[430px] mx-auto">
               <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-premium-gold/35 via-amber-200/20 to-premium-gold/10 blur-lg" aria-hidden="true" />
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-premium-gold/40 bg-[#FAF4E8] aspect-[3/4] w-full">
@@ -63,8 +63,8 @@ const Hero: React.FC<HeroProps> = () => {
             </div>
           </div>
 
-          {/* Copy + primary CTAs — warm gold & cream luxury feel */}
-          <div className="lg:col-span-7 lg:order-1 space-y-4 sm:space-y-5 lg:space-y-6 text-left min-w-0">
+          {/* Copy + primary CTAs — shown FIRST on mobile so title & booking CTA appear above the fold */}
+          <div className="order-1 lg:order-1 lg:col-span-7 space-y-4 sm:space-y-5 lg:space-y-6 text-left min-w-0">
             <div className="inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-premium-gold/40 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-premium-gold shrink-0" aria-hidden="true" />
               <span className="text-[10px] sm:text-[11px] font-sans font-semibold tracking-wider uppercase text-neutral-800 truncate">
