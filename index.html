@@ -5,25 +5,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Private Barcelona tours in vintage electric cars. Explore the city in style with a passionate local guide. 100% private groups. 3 tours: 1h, 2h and 3h. Book online." />
+    content="Barcelona's first vintage-style electric tuk-tuk tours. A local, family-run project offering 4 private cultural tours (1h, 90 min, 2h and 3h). Book direct via FareHarbor." />
   <meta name="keywords"
-    content="Barcelona private tour, tuk tuk Barcelona, vintage electric car Barcelona, tours Barcelona, private tour Barcelona, Barcelona sightseeing, Legacy Tours Spain, Barcelona guide" />
+    content="Barcelona private tour, tuk tuk Barcelona, vintage electric tuk-tuk Barcelona, Legacy Tours Spain, private cultural tour Barcelona" />
   <link rel="canonical" href="https://www.legacytoursspain.com/" />
   <meta name="google-site-verification" content="XJ3t-NlTpK1-C0yJf-RLcKqZw49wgOMIOFwZeqip3zI" />
 
-  <meta property="og:title" content="Legacy Tours Spain | Private Vintage Electric Car Tours in Barcelona" />
+  <meta property="og:title" content="Legacy Tours Spain | Barcelona's First Vintage-Style Electric Tuk-Tuk Tours" />
   <meta property="og:description"
-    content="Discover Barcelona in a vintage electric car. 100% private. 3 tours from 1 to 3 hours. Real reviews. Book directly." />
+    content="A local, family-run project. Private rides, authentic stories and 4 cultural routes from 1 to 3 hours in Barcelona. Book direct." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.legacytoursspain.com/" />
-  <meta property="og:image" content="https://www.legacytoursspain.com/logo-legacy.png" />
+  <meta property="og:image" content="https://www.legacytoursspain.com/images/2027/gallery/vintage-car-la-pedrera-1000.jpg" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Legacy Tours Spain | Vintage Electric Car Tours Barcelona" />
+  <meta name="twitter:title" content="Legacy Tours Spain | Vintage-Style Electric Tuk-Tuk Tours Barcelona" />
   <meta name="twitter:description"
-    content="Private Barcelona tours in vintage electric cars. 100% private groups. Authentic reviews. Book online." />
-  <meta name="twitter:image" content="https://www.legacytoursspain.com/logo-legacy.png" />
-  <title>Legacy Tours Spain | Private Vintage Electric Car Tours in Barcelona</title>
+    content="Local, family-run private cultural tours in Barcelona. 4 routes: 1h, 90 min, 2h and 3h." />
+  <meta name="twitter:image" content="https://www.legacytoursspain.com/images/2027/gallery/vintage-car-la-pedrera-1000.jpg" />
+  <title>Legacy Tours Spain | Barcelona's First Vintage-Style Electric Tuk-Tuk Tours</title>
+  <!-- Preload LCP Hero image -->
+  <link rel="preload" as="image" href="/images/2027/gallery/vintage-car-la-pedrera-1000.jpg" imagesrcset="/images/2027/gallery/vintage-car-la-pedrera-640.jpg 640w, /images/2027/gallery/vintage-car-la-pedrera-1000.jpg 1000w" imagesizes="(max-width: 1024px) 100vw, 50vw" />
+  <!-- NOTE: Replace Tailwind Play CDN with local PostCSS/Tailwind build before final production launch -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,20 +43,11 @@
           },
           colors: {
             premium: {
-              bg: '#F9F8F6', // Light Cream/Bone
-              text: '#1a1a1a', // Almost Black text
-              gold: '#C5A028', // Slightly darker gold for better contrast on white
-              navy: '#1e3a8a', // Blue for the "Visiting" button
+              bg: '#F9F8F6',
+              text: '#1a1a1a',
+              gold: '#C5A028',
+              navy: '#1e3a8a',
               card: '#FFFFFF',
-            }
-          },
-          animation: {
-            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-          },
-          keyframes: {
-            fadeInUp: {
-              '0%': { opacity: '0', transform: 'translateY(20px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
             }
           }
         }
@@ -61,13 +55,15 @@
     }
   </script>
   <style>
+    html,
     body {
       background-color: #F9F8F6;
       color: #1a1a1a;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       background: #F9F8F6;
@@ -87,28 +83,43 @@
     }
   </style>
 
-
-  <!-- Google tag (gtag.js) - Google Analytics 4 & Ads -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RS5S51C7J5"></script>
+  <!-- Google Consent Mode v2 (denied by default until accepted in CookieBanner) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (window.localStorage.getItem('legacy_cookie_consent') === 'accepted') {
+        gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RS5S51C7J5"></script>
+  <script>
     gtag('js', new Date());
-
     gtag('config', 'G-RS5S51C7J5');
     gtag('config', 'AW-17770698067');
   </script>
 
-  <!-- JSON-LD Structured Data: LocalBusiness for SEO -->
+  <!-- JSON-LD Structured Data: LocalBusiness & 4 Cultural Tours (no unverified aggregateRating) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Legacy Tours Spain",
-    "image": "https://www.legacytoursspain.com/logo-legacy.png",
+    "image": "https://www.legacytoursspain.com/images/2027/hero/hero-1200.jpg",
     "@id": "https://www.legacytoursspain.com/#localbusiness",
     "url": "https://www.legacytoursspain.com/",
     "telephone": "+34635096002",
+    "email": "info@legacytoursspain.com",
+    "foundingDate": "2026-02-16",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Carrer de València 270",
@@ -121,20 +132,6 @@
       "latitude": 41.391605,
       "longitude": 2.164917
     },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "09:00",
-      "closes": "21:00"
-    },
     "sameAs": [
       "https://www.instagram.com/legacytoursspain",
       "https://www.tiktok.com/@legacytoursspain"
@@ -143,83 +140,64 @@
       "@type": "City",
       "name": "Barcelona"
     },
-    "priceRange": "$$",
-    "description": "Exclusive private vintage electric tours in Barcelona with authentic local guides.",
-    "knowsAbout": [
-      "Tuk Tuk Barcelona",
-      "Tuk Tuk Tours Barcelona",
-      "Barcelona Private Tours",
-      "Sightseeing Barcelona",
-      "Vintage Electric Car Barcelona"
-    ]
+    "description": "Local, family-run private cultural tours in Barcelona aboard vintage-style electric tuk-tuks. Four routes: 1h, 90 min, 2h and 3h.",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "2027 Cultural Tours",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "url": "https://www.legacytoursspain.com/tours/the-essential",
+          "priceCurrency": "EUR",
+          "price": "89",
+          "itemOffered": { "@type": "TouristTrip", "name": "The Essential (1 hour, 9 sights)" }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://www.legacytoursspain.com/tours/the-highlights",
+          "priceCurrency": "EUR",
+          "price": "119",
+          "itemOffered": { "@type": "TouristTrip", "name": "The Highlights (90 minutes, 11 sights)" }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://www.legacytoursspain.com/tours/park-and-city",
+          "priceCurrency": "EUR",
+          "price": "149",
+          "itemOffered": { "@type": "TouristTrip", "name": "Park & City (2 hours, 14 sights)" }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://www.legacytoursspain.com/tours/the-complete",
+          "priceCurrency": "EUR",
+          "price": "220",
+          "itemOffered": { "@type": "TouristTrip", "name": "The Complete (3 hours, 17 sights)" }
+        }
+      ]
+    }
   }
   </script>
 </head>
 
 <body>
   <div id="root">
-    <!-- Visually hidden static fallback content for search engines (SEO) to prevent flash of text (FOUT) -->
-    <div style="opacity: 0; position: absolute; pointer-events: none; z-index: -9999; height: 0; overflow: hidden;">
-      <header>
-        <nav>
-          <a href="#tours">Tours</a>
-          <a href="#reviews">Reviews / Opiniones</a>
-          <a href="/blog">Blog & Barcelona Guide</a>
-          <a href="#faq">FAQ / Preguntas</a>
-          <a href="#contact">Contact / Contacto</a>
-        </nav>
-      </header>
-
-      <main>
-        <section id="hero">
-          <h1>Tuk Tuk Tours Barcelona | Legacy Tours Spain</h1>
-          <h2>Exclusive private vintage electric tours in Barcelona. 100% private, 100% sustainable.</h2>
-          <p>Discover Barcelona in style. 100% electric, 100% private tours with expert local guides.</p>
-          <p>Tours privados en coche eléctrico vintage por Barcelona. Una experiencia auténtica, elegante y personal.</p>
-        </section>
-
-        <section id="tours">
-          <h2>Our Tuk Tuk Barcelona Tours / Nuestros Tours</h2>
-          
-          <article>
-            <h3>Essential Barcelona / Barcelona Esencial</h3>
-            <p><strong>Duration / Duración:</strong> 1 Hour / 1 Hora</p>
-            <p>Route / Recorrido: Plaça de Catalunya, Les Ramblas, Passeig de Gràcia, Casa Batlló, Casa Milà, Casa de les Punxes, Sagrada Familia, Arc de Triomf, Parc de la Ciutadella.</p>
-          </article>
-
-          <article>
-            <h3>Park City & Beach Barcelona / Tour Parc & Ciutat</h3>
-            <p><strong>Duration / Duración:</strong> 2 Hours / 2 Horas</p>
-            <p>Route / Recorrido: Plaça de Catalunya, Les Ramblas, Passeig de Gràcia, Casa Batlló, Casa Milà, Casa de les Punxes, Sagrada Familia, Arc de Triomf, Parc de la Ciutadella, Port Olímpic, Jardins de Miramar, Estadi Olímpic Lluís Companys, Museu Nacional d'Art de Catalunya, Plaça d'Espanya, Font Màgica de Montjuïc.</p>
-          </article>
-
-          <article>
-            <h3>Complete Barcelona / Barcelona Completa</h3>
-            <p><strong>Duration / Duración:</strong> 3 Hours / 3 Horas</p>
-            <p>Route / Recorrido: Plaça de Catalunya, Les Ramblas, Barri Gòtic, Passeig de Gràcia, Casa Batlló, Casa Milà, Sagrada Familia, Recinte Modernista de Sant Pau, Arc de Triomf, Parc de la Ciutadella, Port Vell, Platja de la Barceloneta, Port Olímpic, Jardins de Miramar, Anella Olímpica, Estadi Olímpic Lluís Companys, Museu Nacional d'Art de Catalunya, Plaça d'Espanya, Font Màgica de Montjuïc.</p>
-          </article>
-        </section>
-
-        <section id="experience">
-          <h2>The Legacy Experience / La Experiencia Legacy</h2>
-          <ul>
-            <li><strong>Vintage Comfort / Confort Vintage:</strong> Inspired by the legendary 1930s Ford Model A. Elegant, spacious electric vehicles designed for up to 8 people.</li>
-            <li><strong>Silent Journey / Viaje Silencioso:</strong> 100% electric motor for a quiet, smooth ride through the landmarks of Barcelona.</li>
-            <li><strong>Personal & Private:</strong> 100% private tours with dedicated local guide.</li>
-          </ul>
-        </section>
-
-        <section id="contact">
-          <h2>Contact Us / Contacto</h2>
-          <p><strong>Address:</strong> Carrer de València 270, 08007 Barcelona</p>
-          <p><strong>Phone / WhatsApp:</strong> +34 635 096 002</p>
-          <p><strong>Website:</strong> <a href="https://www.legacytoursspain.com/">www.legacytoursspain.com</a></p>
-        </section>
-      </main>
-    </div>
+    <!-- Accessible static fallback for search engines and non-JS clients -->
+    <noscript>
+      <div style="padding: 2rem; max-width: 800px; margin: auto; font-family: sans-serif;">
+        <h1>Legacy Tours Spain — Barcelona's first vintage-style electric tuk-tuk tours</h1>
+        <p>A local, family-run project. Private rides, authentic stories and a Barcelona you'll remember.</p>
+        <ul>
+          <li><a href="https://fareharbor.com/embeds/book/legacytoursspain/items/688410/?full-items=yes&flow=1528104">The Essential — 1 h, 9 sights, from €89</a></li>
+          <li><a href="https://fareharbor.com/embeds/book/legacytoursspain/items/781656/?full-items=yes&flow=1528104">The Highlights — 90 min, 11 sights, from €119 (New for 2027)</a></li>
+          <li><a href="https://fareharbor.com/embeds/book/legacytoursspain/items/688412/?full-items=yes&flow=1528104">Park & City — 2 h, 14 sights, from €149 (Bestseller)</a></li>
+          <li><a href="https://fareharbor.com/embeds/book/legacytoursspain/items/688414/?full-items=yes&flow=1528104">The Complete — 3 h, 17 sights, from €220</a></li>
+        </ul>
+        <p>Meeting point: Carrer de València 270, 08007 Barcelona (in front of VIENA café). WhatsApp: +34 635 096 002 · info@legacytoursspain.com</p>
+      </div>
+    </noscript>
   </div>
   <script type="module" src="/index.tsx"></script>
-  <script src="https://fareharbor.com/embeds/api/v1/?autolightframe=yes"></script>
+  <!-- Removed FareHarbor autolightframe overlay script to prevent mobile horizontal clipping; links open FareHarbor's full responsive checkout cleanly. -->
 </body>
 
 </html>

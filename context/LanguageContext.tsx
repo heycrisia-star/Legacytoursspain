@@ -27,9 +27,18 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return 'en'; // Always default to English
     });
 
+    useEffect(() => {
+        if (typeof document !== 'undefined') {
+            document.documentElement.lang = language;
+        }
+    }, [language]);
+
     const setLanguage = (lang: Language) => {
         setLanguageState(lang);
         localStorage.setItem('language', lang);
+        if (typeof document !== 'undefined') {
+            document.documentElement.lang = lang;
+        }
         // Update URL without refreshing
         const url = new URL(window.location.href);
         url.searchParams.set('lang', lang);

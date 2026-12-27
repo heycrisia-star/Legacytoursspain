@@ -225,21 +225,42 @@ const Lightfall: React.FC<LightfallProps> = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || typeof window === 'undefined') return;
 
-    const renderer = new Renderer({
-      dpr: dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
-      alpha: true,
-      antialias: true
-    });
-    rendererRef.current = renderer;
-    const gl = renderer.gl;
-    const canvas = gl.canvas as HTMLCanvasElement;
+    // Gracefully skip WebGL effect if unavailable so UI never crashes on non-GPU browsers
+    try {
+      const testCanvas = document.createElement('canvas');
+      const glTest =
+        testCanvas.getContext('webgl2') ||
+        testCanvas.getContext('webgl') ||
+        testCanvas.getContext('experimental-webgl');
+      if (!glTest) return;
+    } catch {
+      return;
+    }
 
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
-    container.appendChild(canvas);
+    let renderer: Renderer;
+    let gl: any;
+    let canvas: HTMLCanvasElement;
+    try {
+      renderer = new Renderer({
+        dpr: dpr ?? (window.devicePixelRatio || 1),
+        alpha: true,
+        antialias: true
+      });
+      rendererRef.current = renderer;
+      gl = renderer.gl;
+      if (!gl || !gl.canvas) return;
+      canvas = gl.canvas as HTMLCanvasElement;
+
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.display = 'block';
+      container.appendChild(canvas);
+    } catch {
+      rendererRef.current = null;
+      return;
+    }
 
     const { arr, count, avg } = prepColors(colors);
 

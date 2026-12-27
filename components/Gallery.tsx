@@ -1,49 +1,147 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { GALLERY_PHOTOS_2027 } from '../data/campaign2027';
 
-const Gallery = () => {
-    const { t } = useLanguage();
+const Gallery: React.FC = () => {
+  const { language } = useLanguage();
+  const isEs = language === 'es';
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-    // Converted real customer/tour photos (ordering photos with people first)
-    const images = [
-        { src: '/images/img_4494.jpg', span: 'col-span-1 md:col-span-1 h-64 md:h-96' },
-        { src: '/images/img_4495.jpg', span: 'col-span-1 md:col-span-2 h-64 md:h-96' },
-        { src: '/images/img_5779.jpg', span: 'col-span-1 md:col-span-1 h-64 md:h-96' },
-        { src: '/images/img_5878.jpg', span: 'col-span-1 md:col-span-2 h-64 md:h-96' },
-        { src: '/images/img_8176.jpg', span: 'col-span-1 md:col-span-2 h-64 md:h-96' },
-        { src: '/images/img_6160.jpg', span: 'col-span-1 md:col-span-1 h-64 md:h-96' },
-        { src: '/images/img_7983.jpg', span: 'col-span-1 md:col-span-1 h-64 md:h-96' },
-        { src: '/images/img_8211.jpg', span: 'col-span-1 md:col-span-2 h-64 md:h-96' },
-        { src: '/images/img_8507.jpg', span: 'col-span-1 md:col-span-4 h-64 md:h-96' },
-    ];
+  const photos = GALLERY_PHOTOS_2027;
 
-    return (
-        <section className="py-20 bg-neutral-50">
-            <div className="container mx-auto px-6">
-                <div className="text-center mb-12">
-                    <span className="text-premium-gold font-display font-bold tracking-widest uppercase text-sm mb-2 block">
-                        {t('gallery.title')}
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] uppercase">
-                        {t('gallery.subtitle')}
-                    </h2>
-                </div>
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight') setLightboxIdx((prev) => (prev === null ? 0 : (prev + 1) % photos.length));
+      if (e.key === 'ArrowLeft')
+        setLightboxIdx((prev) => (prev === null ? 0 : (prev - 1 + photos.length) % photos.length));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [lightboxIdx, photos.length]);
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    {images.map((img, idx) => (
-                        <div key={idx} className={`relative overflow-hidden rounded-2xl group ${img.span} w-full`}>
-                            <img
-                                src={img.src}
-                                alt={`Gallery image ${idx + 1}`}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500" />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F9F8F6] border-b border-neutral-200/70" id="galeria">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p className="text-xs font-sans font-semibold tracking-[0.28em] uppercase text-premium-gold">
+            {isEs ? 'Galería Real · Sin Montajes' : 'Real Photography · Unedited Fleet'}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 uppercase tracking-tight">
+            {isEs ? 'Barcelona a bordo de Legacy' : 'Barcelona aboard Legacy'}
+          </h2>
+          <p className="text-neutral-600 text-sm sm:text-base font-sans leading-relaxed">
+            {isEs
+              ? 'Arc de Triomf al anochecer, Sagrada Família, detalles vintage, atardeceres y momentos reales con nuestro equipo y viajeros.'
+              : 'Arc de Triomf at dusk, Sagrada Família, vintage details, sunsets and genuine moments with our team and guests.'}
+          </p>
+        </div>
+
+        {/* Clean responsive photo grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {photos.map((photo, idx) => (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => setLightboxIdx(idx)}
+              className="group relative text-left rounded-2xl overflow-hidden bg-stone-200 border border-neutral-200/70 shadow-sm hover:shadow-xl transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-premium-gold"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src={photo.src1000}
+                  srcSet={`${photo.src640} 640w, ${photo.src1000} 1000w`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  alt={isEs ? photo.altEs : photo.altEn}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    photo.id === 'guide-conversation'
+                      ? 'object-[50%_22%]'
+                      : photo.id === 'sagrada-familia-full'
+                        ? 'object-[50%_68%]'
+                        : photo.id === 'sagrada-familia-car'
+                          ? 'object-[50%_58%]'
+                          : photo.id === 'vintage-car-la-pedrera'
+                            ? 'object-bottom'
+                            : 'object-center'
+                  }`}
+                />
+              </div>
+
+              {photo.isSeasonalArchive && (
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-neutral-900/85 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider">
+                  {isEs ? 'Archivo histórico' : 'Archive photo'}
+                </span>
+              )}
+
+              <div className="px-4 py-3 bg-white border-t border-neutral-100">
+                <p className="text-xs font-sans font-medium text-neutral-800 leading-snug">
+                  {isEs ? photo.captionEs : photo.captionEn}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Accessible Lightbox */}
+      {lightboxIdx !== null && (
+        <div
+          className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEs ? 'Vista ampliada de fotografía' : 'Expanded gallery image'}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIdx(null)}
+            aria-label={isEs ? 'Cerrar' : 'Close'}
+            className="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setLightboxIdx((lightboxIdx - 1 + photos.length) % photos.length)}
+            aria-label={isEs ? 'Anterior' : 'Previous'}
+            className="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <figure className="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
+            <img
+              src={photos[lightboxIdx].src1000}
+              alt={isEs ? photos[lightboxIdx].altEs : photos[lightboxIdx].altEn}
+              className="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+            <figcaption className="text-center text-sm font-sans text-white/90 px-4">
+              {isEs ? photos[lightboxIdx].captionEs : photos[lightboxIdx].captionEn}{' '}
+              <span className="text-white/50 ml-2">
+                {lightboxIdx + 1} / {photos.length}
+              </span>
+            </figcaption>
+          </figure>
+
+          <button
+            type="button"
+            onClick={() => setLightboxIdx((lightboxIdx + 1) % photos.length)}
+            aria-label={isEs ? 'Siguiente' : 'Next'}
+            className="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+      )}
+    </section>
+  );
 };
 
 export default Gallery;
