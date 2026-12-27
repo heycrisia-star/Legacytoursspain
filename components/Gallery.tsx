@@ -93,6 +93,7 @@ const Gallery: React.FC = () => {
       {/* Accessible Lightbox */}
       {lightboxIdx !== null && (
         <div
+          onClick={() => setLightboxIdx(null)}
           className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
@@ -100,23 +101,32 @@ const Gallery: React.FC = () => {
         >
           <button
             type="button"
-            onClick={() => setLightboxIdx(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIdx(null);
+            }}
             aria-label={isEs ? 'Cerrar' : 'Close'}
-            className="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 z-20 p-3 rounded-full bg-neutral-900/95 hover:bg-premium-gold text-white border border-white/50 shadow-2xl transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
 
           <button
             type="button"
-            onClick={() => setLightboxIdx((lightboxIdx - 1 + photos.length) % photos.length)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIdx((lightboxIdx - 1 + photos.length) % photos.length);
+            }}
             aria-label={isEs ? 'Anterior' : 'Previous'}
-            className="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+            className="fixed left-3 sm:left-6 z-20 p-3 rounded-full bg-neutral-900/90 hover:bg-premium-gold text-white border border-white/40 shadow-xl transition-colors"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
 
-          <figure className="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
+          <figure
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3"
+          >
             <img
               src={photos[lightboxIdx].src1000}
               alt={isEs ? photos[lightboxIdx].altEs : photos[lightboxIdx].altEn}
@@ -132,9 +142,12 @@ const Gallery: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setLightboxIdx((lightboxIdx + 1) % photos.length)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIdx((lightboxIdx + 1) % photos.length);
+            }}
             aria-label={isEs ? 'Siguiente' : 'Next'}
-            className="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+            className="fixed right-3 sm:right-6 z-20 p-3 rounded-full bg-neutral-900/90 hover:bg-premium-gold text-white border border-white/40 shadow-xl transition-colors"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
