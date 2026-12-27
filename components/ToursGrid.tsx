@@ -31,8 +31,8 @@ const ToursGrid: React.FC<ToursGridProps> = ({ onNavigate }) => {
           </h2>
           <p className="text-neutral-600 text-sm sm:text-base font-sans leading-relaxed">
             {isEs
-              ? 'Elige entre 1 h, 90 min (novedad 2027), 2 h (bestseller) o 3 h. Todos los monumentos se ven desde el exterior en un tuk-tuk eléctrico vintage exclusivo para tu grupo.'
-              : 'Choose from 1 h, 90 min (new for 2027), 2 h (bestseller) or 3 h. All landmarks are viewed from outside aboard a vintage-style electric tuk-tuk exclusively for your group.'}
+              ? 'Elige entre 3 h, 2 h (bestseller), 1,5 h (novedad 2027) o 1 h. Todos los monumentos se ven desde el exterior en un tuk-tuk eléctrico vintage exclusivo para tu grupo.'
+              : 'Choose from 3 h, 2 h (bestseller), 1.5 h (new for 2027) or 1 h. All landmarks are viewed from outside aboard a vintage-style electric tuk-tuk exclusively for your group.'}
           </p>
         </div>
 
