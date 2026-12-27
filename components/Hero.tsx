@@ -55,10 +55,10 @@ const Hero: React.FC<HeroProps> = () => {
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <p className="mt-2.5 text-[11px] font-sans text-neutral-600 text-center">
+              <p className="mt-2.5 text-[11px] font-sans italic tracking-wide text-neutral-600 text-center">
                 {isEs
-                  ? 'Nuestro tuk-tuk eléctrico vintage frente a Casa Milà (La Pedrera).'
-                  : 'Our vintage-style electric tuk-tuk outside Casa Milà (La Pedrera).'}
+                  ? 'Elegancia de época frente a La Pedrera · Barcelona sin prisas'
+                  : 'Timeless charm outside La Pedrera · Unhurried Barcelona'}
               </p>
             </div>
           </div>

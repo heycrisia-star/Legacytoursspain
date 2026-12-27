@@ -80,8 +80,8 @@ const Gallery: React.FC = () => {
                 </span>
               )}
 
-              <div className="px-4 py-3 bg-white border-t border-neutral-100">
-                <p className="text-xs font-sans font-medium text-neutral-800 leading-snug">
+              <div className="px-4 py-3.5 bg-[#FFFDF9] border-t border-premium-gold/15">
+                <p className="text-xs font-sans italic tracking-wide text-neutral-700 leading-snug">
                   {isEs ? photo.captionEs : photo.captionEn}
                 </p>
               </div>
