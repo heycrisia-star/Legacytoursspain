@@ -76,7 +76,7 @@ const Gallery: React.FC = () => {
 
               {photo.isSeasonalArchive && (
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-neutral-900/85 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider">
-                  {isEs ? 'Archivo histórico' : 'Archive photo'}
+                  {isEs ? 'Navidad 2026' : 'Christmas 2026'}
                 </span>
               )}
 
