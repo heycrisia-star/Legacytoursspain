@@ -138,13 +138,6 @@ const Footer: React.FC<FooterProps> = ({ onOpenFAQ, contactRef, onNavigate }) =>
           <a href="/blog" onClick={(e) => handleLink(e, '/blog')} className="hover:text-premium-gold font-bold transition-colors">
             Blog
           </a>
-          <a
-            href="/barcelona-cruise-private-tour"
-            onClick={(e) => handleLink(e, '/barcelona-cruise-private-tour')}
-            className="hover:text-premium-gold transition-colors"
-          >
-            {isEs ? 'Cruceros' : 'Cruise Tours'}
-          </a>
           <button type="button" onClick={onOpenFAQ} className="hover:text-premium-gold transition-colors">
             {t('nav.faq') || 'FAQ'}
           </button>
